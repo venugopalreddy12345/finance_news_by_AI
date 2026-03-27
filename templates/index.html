@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Finance AI News</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>📊 Finance AI News</h1>
+    </header>
+
+    {% if news %}
+        {% for category, articles in news.items() %}
+        <section class="category">
+            <h2>{{ category }}</h2>
+            {% for article in articles %}
+            <div class="card">
+                <div class="title">{{ article.title }}</div>
+                <div class="date">{{ article.published }}</div>
+                <ul>
+                    {% for bullet in article.bullets %}
+                    <li>{{ bullet }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </section>
+        {% endfor %}
+    {% else %}
+        <div class="loading">
+            <h2>Fetching news, please wait...</h2>
+            <div class="loader"></div>
+        </div>
+    {% endif %}
+
+    <!-- ----- Loader Animation ----- -->
+    <style>
+        .loading {
+            text-align: center;
+            margin: 50px 0;
+            color: #34495e;
+        }
+        .loader {
+            margin: 20px auto;
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</body>
+</html>
